@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Intelligence - Analytics Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">📊 Market Intelligence</h1>
+            <a href="../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+    
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-6">📈 Competitive Market Analysis</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">AI-powered market intelligence platform providing real-time competitor analysis, price benchmarking, and strategic positioning insights.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-blue-200 dark:border-blue-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">750K</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Data Points/Day</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-blue-200 dark:border-blue-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">2,400+</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Competitors Tracked</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-blue-200 dark:border-blue-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">95%</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Accuracy Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-900/20 dark:to-violet-900/20">
+        <div class="max-w-4xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8 text-center">💰 Competitor Price Comparison</h3>
+            
+            <!-- Instructions -->
+            <div class="mb-6 p-6 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-200 dark:border-indigo-900/50">
+                <h4 class="font-bold text-indigo-900 dark:text-indigo-300 mb-3">📖 How to Use:</h4>
+                <ul class="text-sm text-indigo-800 dark:text-indigo-200 space-y-2">
+                    <li>✓ Click a product category button (Laptop, Phone, Headphones, Tablet)</li>
+                    <li>✓ View your store price vs competitor prices</li>
+                    <li>✓ See trend indicators: ↑ rising price, ↓ falling price, → stable</li>
+                    <li>✓ Green highlight = best price in market</li>
+                    <li>✓ Purple highlight = your current price</li>
+                    <li>✓ Read analysis at bottom for competitive positioning</li>
+                </ul>
+            </div>
+            
+            <div class="bg-white dark:bg-[#1a0033] rounded-lg shadow-xl p-8 border border-gray-200 dark:border-purple-900/30">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-3">Select Product Category:</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                            <button onclick="selectProduct('Laptop')" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm hover:bg-purple-100 dark:hover:bg-purple-900/30 transition">💻 Laptop</button>
+                            <button onclick="selectProduct('Smartphone')" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm hover:bg-purple-100 dark:hover:bg-purple-900/30 transition">📱 Phone</button>
+                            <button onclick="selectProduct('Headphones')" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm hover:bg-purple-100 dark:hover:bg-purple-900/30 transition">🎧 Headphones</button>
+                            <button onclick="selectProduct('Tablet')" class="px-3 py-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm hover:bg-purple-100 dark:hover:bg-purple-900/30 transition">📲 Tablet</button>
+                        </div>
+                    </div>
+
+                    <div id="priceComparison">
+                        <p class="text-gray-500 italic">Select a product to view competitor prices...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8">Key Features</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">🎯 Price Intelligence</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Real-time price tracking across 5,000+ products with dynamic competitor benchmarking and margin analysis.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">🔍 Competitor Tracking</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Monitor competitor strategies, product launches, promotions, and market positioning changes in real-time.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">📊 Market Trends</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Predictive modeling for emerging market trends, demand forecasting, and consumer sentiment analysis.</p>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a href="./assets/market-report.html" class="inline-block px-8 py-3 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg font-semibold hover:shadow-lg transition">📄 View Full Report</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-200 dark:border-purple-900/30 py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-600 dark:text-gray-400 text-sm">
+            <p>© 2024 Adewole Oyeleye. Market Intelligence Sub-Project.</p>
+        </div>
+    </footer>
+
+    <script>
+        const competitorPrices = {
+            'Laptop': [
+                { company: 'Your Store', price: 899, trend: '→' },
+                { company: 'Amazon', price: 879, trend: '↓' },
+                { company: 'Best Buy', price: 899, trend: '→' },
+                { company: 'Walmart', price: 869, trend: '↓' }
+            ],
+            'Smartphone': [
+                { company: 'Your Store', price: 649, trend: '→' },
+                { company: 'Apple Store', price: 699, trend: '↑' },
+                { company: 'Costco', price: 629, trend: '↓' },
+                { company: 'Target', price: 649, trend: '→' }
+            ],
+            'Headphones': [
+                { company: 'Your Store', price: 199, trend: '→' },
+                { company: 'BestBuy', price: 189, trend: '↓' },
+                { company: 'Amazon', price: 179, trend: '↓' },
+                { company: 'Newegg', price: 209, trend: '↑' }
+            ],
+            'Tablet': [
+                { company: 'Your Store', price: 349, trend: '→' },
+                { company: 'Apple Store', price: 329, trend: '↓' },
+                { company: 'Amazon', price: 319, trend: '↓' },
+                { company: 'Costco', price: 339, trend: '→' }
+            ]
+        };
+
+        function selectProduct(product) {
+            const prices = competitorPrices[product];
+            const minPrice = Math.min(...prices.map(p => p.price));
+            const yourPrice = prices[0].price;
+            const position = yourPrice === minPrice ? 'Competitive' : (yourPrice < minPrice ? 'Below Market' : 'Above Market');
+
+            let html = `<div class="space-y-3">
+                <div class="flex justify-between items-center mb-4 pb-4 border-b border-gray-200 dark:border-purple-900/30">
+                    <h4 class="font-bold text-lg">${product} Price Comparison</h4>
+                    <span class="text-sm font-semibold px-3 py-1 rounded-full ${position === 'Below Market' ? 'bg-green-100 dark:bg-green-900/30 text-green-700' : position === 'Competitive' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700' : 'bg-orange-100 dark:bg-orange-900/30 text-orange-700'}">${position}</span>
+                </div>`;
+
+            prices.forEach(p => {
+                const isYours = p.company === 'Your Store';
+                const isBest = p.price === minPrice;
+                html += `
+                <div class="flex items-center justify-between p-3 rounded-lg ${isYours ? 'bg-purple-100 dark:bg-purple-900/30 border-2 border-purple-600' : isBest ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-900/50' : 'bg-gray-50 dark:bg-gray-800'}">
+                    <div class="flex items-center gap-3">
+                        <span>${isYours ? '🏪' : '🏢'}</span>
+                        <div>
+                            <p class="font-semibold text-sm">${p.company}</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">${p.trend}</p>
+                        </div>
+                    </div>
+                    <span class="font-bold text-lg">$${p.price}</span>
+                </div>`;
+            });
+
+            html += `<div class="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-900/50">
+                <p class="text-sm"><strong>📊 Analysis:</strong> Your price is ${yourPrice > minPrice ? `$${yourPrice - minPrice} above the lowest market price.` : `$${minPrice - yourPrice} below the market average.`}</p>
+            </div>`;
+
+            document.getElementById('priceComparison').innerHTML = html;
+        }
+    </script>

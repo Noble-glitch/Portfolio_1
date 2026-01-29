@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Tools Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">📊 Collaborative Tools Report</h1>
+            <a href="../../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">Team Collaboration Analytics</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Team Growth Trend</h3>
+                    <canvas id="teamGrowthChart"></canvas>
+                </div>
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Feature Usage Distribution</h3>
+                    <canvas id="featureChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Active Teams</p>
+                    <h3 class="text-3xl font-bold">50K</h3>
+                    <p class="text-sm mt-2">↑ 38% QoQ</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Avg Team Size</p>
+                    <h3 class="text-3xl font-bold">8.3</h3>
+                    <p class="text-sm mt-2">↑ 2 more members</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Daily Edits</p>
+                    <h3 class="text-3xl font-bold">2.4M</h3>
+                    <p class="text-sm mt-2">↑ 67% growth</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                <h3 class="text-lg font-semibold mb-4">Collaboration Time by Type</h3>
+                <canvas id="collabTypeChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx1 = document.getElementById('teamGrowthChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Active Teams (Thousands)',
+                    data: [8, 12, 18, 25, 32, 38, 42, 45, 47, 49, 50.5, 51],
+                    borderColor: '#b820e6',
+                    backgroundColor: 'rgba(184, 32, 230, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: true } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        const ctx2 = document.getElementById('featureChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Live Editing', 'Comments', 'Version Control', 'Video Chat', 'File Storage'],
+                datasets: [{
+                    data: [35, 28, 20, 12, 5],
+                    backgroundColor: ['#b820e6', '#da7d20', '#0ea5e9', '#8b5cf6', '#f59e0b']
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        const ctx3 = document.getElementById('collabTypeChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: ['Document Editing', 'Discussion', 'Planning', 'Review'],
+                datasets: [{
+                    label: 'Time Spent (Hours/Day)',
+                    data: [240, 180, 150, 130],
+                    backgroundColor: '#b820e6'
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+    </script>
+</body>
+</html>

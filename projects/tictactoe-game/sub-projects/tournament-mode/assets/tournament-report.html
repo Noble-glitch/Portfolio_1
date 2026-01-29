@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Mode Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">📊 Tournament Report</h1>
+            <a href="../../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">Tournament Analytics</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Tournament Growth</h3>
+                    <canvas id="tournamentChart"></canvas>
+                </div>
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Tournament Types Distribution</h3>
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Monthly Participants</p>
+                    <h3 class="text-3xl font-bold">45K</h3>
+                    <p class="text-sm mt-2">↑ 52% YoY</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Avg Prize/Tournament</p>
+                    <h3 class="text-3xl font-bold">$37</h3>
+                    <p class="text-sm mt-2">↑ Prize pool growth</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Completion Rate</p>
+                    <h3 class="text-3xl font-bold">94%</h3>
+                    <p class="text-sm mt-2">↑ Strong engagement</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                <h3 class="text-lg font-semibold mb-4">Participant Skill Distribution</h3>
+                <canvas id="skillChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx1 = document.getElementById('tournamentChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Tournaments Created',
+                    data: [120, 180, 250, 340, 420, 520, 680, 850, 1050, 1320, 1680, 2300],
+                    borderColor: '#b820e6',
+                    backgroundColor: 'rgba(184, 32, 230, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: true } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        const ctx2 = document.getElementById('typeChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Single Elimination', 'Double Elimination', 'Round Robin', 'Swiss'],
+                datasets: [{
+                    data: [45, 28, 18, 9],
+                    backgroundColor: ['#b820e6', '#da7d20', '#0ea5e9', '#8b5cf6']
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        const ctx3 = document.getElementById('skillChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: ['Novice', 'Intermediate', 'Advanced', 'Expert', 'Master'],
+                datasets: [{
+                    label: 'Participants (%)',
+                    data: [28, 32, 22, 15, 3],
+                    backgroundColor: '#b820e6'
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true, max: 40 } } }
+        });
+    </script>
+</body>
+</html>

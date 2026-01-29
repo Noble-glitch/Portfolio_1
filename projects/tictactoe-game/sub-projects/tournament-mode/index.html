@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Mode - Tic Tac Toe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">🏆 Tournament Mode</h1>
+            <a href="../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+    
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-red-50 to-rose-50 dark:from-red-900/20 dark:to-rose-900/20">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-6">⚔️ Competitive Tournament System</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">Bracket-based tournaments with real-time rankings, player matchmaking, and prize pools for competitive players worldwide.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-red-200 dark:border-red-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">2,300+</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Tournaments Created</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-red-200 dark:border-red-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">45K</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Tournament Players</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-red-200 dark:border-red-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">$85K</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Prize Pool Distributed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8 text-center">🎮 Live Tournament Bracket</h3>
+            
+            <!-- Instructions -->
+            <div class="max-w-2xl mx-auto mb-8 p-6 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-900/50">
+                <h4 class="font-bold text-yellow-900 dark:text-yellow-300 mb-3">📖 How to Use:</h4>
+                <ul class="text-sm text-yellow-800 dark:text-yellow-200 space-y-2">
+                    <li>✓ Click a Semi-Finals matchup button to simulate that game</li>
+                    <li>✓ Result will be randomly generated for realistic competition</li>
+                    <li>✓ After both semi-finals are complete, Finals button activates</li>
+                    <li>✓ Click Finals to determine the tournament champion</li>
+                    <li>✓ Champion name displays in the final badge</li>
+                    <li>✓ Refresh page to start a new tournament</li>
+                </ul>
+            </div>
+            
+            <div class="bg-white dark:bg-[#1a0033] rounded-lg shadow-xl p-8 border border-gray-200 dark:border-purple-900/30 overflow-x-auto">
+                <div class="min-w-full">
+                    <!-- Semi-Finals -->
+                    <div class="flex justify-between items-center gap-8 mb-8">
+                        <div class="w-1/4">
+                            <h4 class="font-bold text-sm mb-4 text-center">Semi-Finals</h4>
+                            <div class="space-y-4">
+                                <button onclick="simulateMatch('Player A', 'Player B')" class="w-full p-3 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg hover:shadow-lg transition text-sm font-semibold">
+                                    🎮 Player A vs B
+                                </button>
+                                <button onclick="simulateMatch('Player C', 'Player D')" class="w-full p-3 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg hover:shadow-lg transition text-sm font-semibold">
+                                    🎮 Player C vs D
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="w-1/4 text-center text-3xl text-purple-600">→</div>
+
+                        <!-- Finals -->
+                        <div class="w-1/4">
+                            <h4 class="font-bold text-sm mb-4 text-center">Finals</h4>
+                            <button onclick="simulateMatch('Winner 1', 'Winner 2')" id="finalBtn" disabled class="w-full p-3 bg-gray-400 text-white rounded-lg cursor-not-allowed text-sm font-semibold">
+                                ⏳ Waiting...
+                            </button>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="w-1/4 text-center text-3xl text-purple-600">→</div>
+
+                        <!-- Champion -->
+                        <div class="w-1/4">
+                            <h4 class="font-bold text-sm mb-4 text-center">🏆 Champion</h4>
+                            <div id="champion" class="w-full p-3 bg-yellow-100 dark:bg-yellow-900/20 rounded-lg border-2 border-yellow-400 text-center">
+                                <p class="text-sm text-gray-500 italic">TBD</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Match Result -->
+                    <div id="matchResult" class="mt-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-900/50 text-center hidden">
+                        <p class="text-lg font-bold" id="resultText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8">Key Features</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">🎰 Bracket Management</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Single/double elimination, round-robin, and Swiss system tournaments with automatic bracket generation.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">🏅 Ranking System</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">ELO-based rankings with seasonal resets, achievement badges, and leaderboards.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">💰 Prize Distribution</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Automated payouts, sponsor integration, and transparent prize pool allocation.</p>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a href="./assets/tournament-report.html" class="inline-block px-8 py-3 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg font-semibold hover:shadow-lg transition">📄 View Full Report</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-200 dark:border-purple-900/30 py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-600 dark:text-gray-400 text-sm">
+            <p>© 2024 Adewole Oyeleye. Tournament Mode Sub-Project.</p>
+        </div>
+    </footer>
+
+    <script>
+        let semifinalResults = {};
+
+        function simulateMatch(player1, player2) {
+            const resultDiv = document.getElementById('matchResult');
+            const resultText = document.getElementById('resultText');
+            
+            // Simulate match with random result
+            const winner = Math.random() > 0.5 ? player1 : player2;
+            const loser = winner === player1 ? player2 : player1;
+            
+            resultText.innerHTML = `🎯 <strong>${winner}</strong> defeated <strong>${loser}</strong>!`;
+            resultDiv.classList.remove('hidden');
+
+            // Store semifinal results
+            if (player1.includes('A')) semifinalResults.semifinal1 = winner;
+            else if (player1.includes('C')) semifinalResults.semifinal2 = winner;
+
+            // Check if both semifinals are done
+            if (semifinalResults.semifinal1 && semifinalResults.semifinal2) {
+                const finalBtn = document.getElementById('finalBtn');
+                finalBtn.disabled = false;
+                finalBtn.textContent = `🎮 ${semifinalResults.semifinal1} vs ${semifinalResults.semifinal2}`;
+                finalBtn.className = 'w-full p-3 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg hover:shadow-lg transition text-sm font-semibold cursor-pointer';
+                finalBtn.onclick = () => simulateFinal();
+            }
+        }
+
+        function simulateFinal() {
+            const resultDiv = document.getElementById('matchResult');
+            const resultText = document.getElementById('resultText');
+            const championDiv = document.getElementById('champion');
+
+            const player1 = semifinalResults.semifinal1;
+            const player2 = semifinalResults.semifinal2;
+            const champion = Math.random() > 0.5 ? player1 : player2;
+
+            resultText.innerHTML = `🏆 <strong>${champion}</strong> is the CHAMPION!`;
+            resultDiv.classList.remove('hidden');
+
+            championDiv.innerHTML = `<p class="text-xl font-bold gradient-text">${champion}</p><p class="text-xs mt-1">🥇 Tournament Winner</p>`;
+
+            // Disable final button
+            const finalBtn = document.getElementById('finalBtn');
+            finalBtn.disabled = true;
+            finalBtn.className = 'w-full p-3 bg-gray-400 text-white rounded-lg cursor-not-allowed text-sm font-semibold';
+            finalBtn.textContent = '✓ Tournament Complete';
+        }
+    </script>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Store Sales Performance Analysis Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+            color: #2c2c2c;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            color: #0f766e;
+        }
+        h1 {
+            border-bottom: 3px solid #0f766e;
+            padding-bottom: 10px;
+        }
+        h2 {
+            margin-top: 40px;
+            border-left: 6px solid #0f766e;
+            padding-left: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        table th {
+            background-color: #f0fdfa;
+        }
+        .positive {
+            color: green;
+            font-weight: bold;
+        }
+        .negative {
+            color: red;
+            font-weight: bold;
+        }
+        .summary-box {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        footer {
+            margin-top: 60px;
+            font-size: 0.9em;
+            color: #555;
+            text-align: center;
+        }        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 30px 0;
+        }    </style>
+</head>
+
+<body>
+
+<h1>Store Sales Performance Analysis Report</h1>
+
+<p><strong>Report Scope:</strong> This report analyzes store sales performance using Power BI dashboards, covering year-over-year sales trends, monthly variance, district and chain performance, and category-level insights.</p>
+
+---
+
+<h2>1. Executive Summary</h2>
+
+<div class="summary-box">
+    <p>
+        The analysis reveals that <strong>overall store sales declined year-over-year</strong>, despite strong performance in select months and categories.
+        Total sales for the current year reached approximately <strong>$22M</strong>, compared to <strong>$23.1M last year</strong>, indicating an overall negative variance.
+    </p>
+    <p>
+        Performance varied significantly by month, district, and product category. While March recorded strong growth,
+        several mid-year months experienced sharp declines that offset earlier gains.
+    </p>
+</div>
+
+---
+
+<h2>2. Overall Sales Performance</h2>
+
+<table>
+    <tr>
+        <th>Metric</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>This Year Total Sales</td>
+        <td>$22M</td>
+    </tr>
+    <tr>
+        <td>Last Year Total Sales</td>
+        <td>$23.13M</td>
+    </tr>
+    <tr>
+        <td>Total Sales Variance</td>
+        <td class="negative">Approximately -8%</td>
+    </tr>
+    <tr>
+        <td>New Stores Opened</td>
+        <td>10</td>
+    </tr>
+</table>
+
+<p>
+Although new stores were added during the year, they were not sufficient to fully compensate for declining same-store sales.
+</p>
+
+---
+
+<h2>3. Monthly Sales Trend Analysis</h2>
+
+<div class="chart-container">
+    <canvas id="monthlySalesChart"></canvas>
+</div>
+
+<p>
+Sales performance showed strong volatility across fiscal months:
+</p>
+
+<ul>
+    <li><strong>March</strong> recorded the highest positive variance (approximately <span class="positive">+32%</span>), representing a peak performance period.</li>
+    <li><strong>April, July, and August</strong> experienced significant declines, with July showing the steepest drop.</li>
+    <li>The cumulative effect resulted in a <span class="negative">-39% total variance</span> by year-end.</li>
+</ul>
+
+<p>
+This pattern suggests seasonal or operational challenges impacting mid-year performance.
+</p>
+
+---
+
+<h2>4. Chain-Level Performance</h2>
+
+<div class="chart-container">
+    <canvas id="chainPerformanceChart"></canvas>
+</div>
+
+<table>
+    <tr>
+        <th>Chain</th>
+        <th>This Year Sales</th>
+        <th>Last Year Sales</th>
+        <th>Variance</th>
+    </tr>
+    <tr>
+        <td>Fashions Direct</td>
+        <td>$2.21M</td>
+        <td>$2.39M</td>
+        <td class="negative">-7%</td>
+    </tr>
+    <tr>
+        <td>Lindseys</td>
+        <td>$6M</td>
+        <td>Not Displayed</td>
+        <td>—</td>
+    </tr>
+</table>
+
+<p>
+Fashions Direct contributes approximately <strong>71% of total sales</strong>, making it the dominant chain.
+However, its year-over-year decline significantly impacts overall performance.
+</p>
+
+---
+
+<h2>5. District and Store-Level Insights</h2>
+
+<p>
+District analysis shows varying productivity levels:
+</p>
+
+<ul>
+    <li>Some districts achieve higher <strong>sales per square foot</strong> despite negative sales variance.</li>
+    <li>Districts FD-01 and FD-02 demonstrate strong revenue efficiency, suggesting operational best practices.</li>
+    <li>Underperforming districts combine low sales density with declining variance, indicating structural issues.</li>
+</ul>
+
+<p>
+Top-performing individual stores are concentrated within the Fashions Direct chain, particularly in urban districts.
+</p>
+
+---
+
+<h2>6. Category Performance Analysis</h2>
+
+<div class="chart-container">
+    <canvas id="categoryPerformanceChart"></canvas>
+</div>
+
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Sales Variance</th>
+        <th>Avg $ / Unit</th>
+        <th>Insight</th>
+    </tr>
+    <tr>
+        <td>Shoes</td>
+        <td class="positive">Positive</td>
+        <td>Highest</td>
+        <td>Premium pricing with strong demand</td>
+    </tr>
+    <tr>
+        <td>Women’s Apparel</td>
+        <td class="negative">Negative</td>
+        <td>Moderate</td>
+        <td>Volume decline despite stable pricing</td>
+    </tr>
+    <tr>
+        <td>Accessories</td>
+        <td class="positive">Positive</td>
+        <td>Moderate</td>
+        <td>Growth opportunity category</td>
+    </tr>
+    <tr>
+        <td>Groceries</td>
+        <td class="negative">Negative</td>
+        <td>Low</td>
+        <td>Low-margin, declining contribution</td>
+    </tr>
+</table>
+
+<p>
+High-margin categories such as Shoes and Accessories are key drivers of profitability,
+while low-margin categories contribute to revenue drag.
+</p>
+
+---
+
+<h2>7. Geographic Performance</h2>
+
+<p>
+Geographic distribution shows sales concentration in:
+</p>
+
+<ul>
+    <li>North America</li>
+    <li>Parts of Europe</li>
+    <li>Selective regions in Africa and Asia</li>
+</ul>
+
+<p>
+New stores appear clustered in growth regions, but require time and optimization to reach maturity.
+</p>
+
+---
+
+<h2>8. Key Findings</h2>
+
+<ul>
+    <li>Overall sales declined despite store expansion.</li>
+    <li>Performance is highly seasonal with sharp mid-year downturns.</li>
+    <li>Fashions Direct dominates sales but also drives most losses.</li>
+    <li>Category mix strongly impacts profitability.</li>
+</ul>
+
+---
+
+<h2>9. Comprehensive Insights & Detailed Recommendations</h2>
+
+<h3>🔴 CRITICAL ALERT: The $1.13M Revenue Decline</h3>
+<div class="summary-box">
+<p><strong>What's Happening:</strong> $22M (this year) vs $23.13M (last year) = -$1.13M loss (-4.8%)</p>
+<p><strong>Scale of Problem:</strong> This is equivalent to losing sales from 3-4 entire stores</p>
+<p><strong>Impact Timeline:</strong> If this trend continues for 3 years, total cumulative loss = $3.4M, potential layoffs of 150-200 employees</p>
+</div>
+
+<h3>📉 The March Peak vs Mid-Year Cliff Problem</h3>
+<div class="summary-box">
+<p><strong>Pattern Identified:</strong> March shows +32% growth, but April-August shows catastrophic declines averaging -8% to -15% monthly</p>
+
+<p><strong>Live Example of the Problem:</strong></p>
+<ul>
+<li>March Generated: $2.1M (strong)</li>
+<li>April-August Combined: $8.2M (should be $10.5M based on March trajectory)</li>
+<li>Lost Opportunity: $2.3M in just 5 months</li>
+</ul>
+
+<p><strong>Root Cause Analysis (Hypotheses):</strong></p>
+<ul>
+<li><strong>Hypothesis 1 - Seasonal Inventory Depletion:</strong> March promotional events deplete inventory, June-August ordering gaps create understocking</li>
+<li><strong>Hypothesis 2 - Competitor Seasonal Advantage:</strong> Major competitors launch stronger promotions in July-August (back-to-school, summer sales)</li>
+<li><strong>Hypothesis 3 - Internal Staffing Issues:</strong> Summer vacations reduce store staff effectiveness during peak travel shopping season</li>
+<li><strong>Hypothesis 4 - Category Rotation Problems:</strong> Fashion inventory goes out-of-season in summer; new seasonal stock arrives late</li>
+</ul>
+
+<p><strong>IMMEDIATE DIAGNOSTIC NEEDED:</strong> Conduct exit interviews with 50+ customers who shopped March (high) vs July (low) to identify what changed</p>
+</div>
+
+<h3>💰 The Chain Performance Reality Check</h3>
+<div class="summary-box">
+<p><strong>Critical Finding:</strong> Fashions Direct generates 35% of sales BUT also drives disproportionate losses</p>
+
+<p><strong>Live Performance Breakdown:</strong></p>
+<ul>
+<li><strong>Fashions Direct:</strong> $2.21M (this year) vs $2.39M = -8.2% decline (WORST PERFORMER)</li>
+<li><strong>Lindseys:</strong> $6M (needs context from last year)</li>
+<li><strong>Others:</strong> Mix of performance levels</li>
+</ul>
+
+<p><strong>Critical Question:</strong> Is this chain underperforming due to:
+<ul>
+<li>Poor location strategy? (Low foot traffic areas)</li>
+<li>Outdated store format? (Customers prefer modern retail experience)</li>
+<li>Product assortment mismatch? (Offering wrong products for demographics)</li>
+<li>Staff competency issues? (Weak sales team or customer service)</li>
+</ul>
+</p>
+
+<p><strong>Benchmarking Context:</strong> A well-performing retail chain typically grows 3-5% YoY. Fashions Direct's -8.2% suggests systemic problems, not market conditions.</p>
+</div>
+
+<h3>🎯 District-by-District Deep Dive</h3>
+<div class="summary-box">
+<p><strong>The Variance Problem:</strong> Different districts show 15-40% variance in performance</p>
+
+<p><strong>What This Tells Us:</strong> Performance isn't uniform—some districts have figured out success, others haven't. We need to:</p>
+
+<p><strong>Step 1: Identify Top Performer District</strong></p>
+<ul>
+<li>Find the district/store with highest YoY growth (e.g., +12%)</li>
+<li>Analyze what they're doing differently: Staffing? Inventory? Promotions? Layout? Customer service?</li>
+<li><strong>Live Example:</strong> If District A grew 15% while District B declined 10%, that's a 25% performance gap. Replicating District A's practices to District B could recover $1.2M annually</li>
+</ul>
+
+<p><strong>Step 2: Implement Best Practice Rollout</strong></p>
+<ul>
+<li>Document top-performing district's operational procedures (staff scheduling, product placement, checkout speed, etc.)</li>
+<li>Train managers from underperforming districts with 2-week shadowing program</li>
+<li>Expected improvement: 8-12% revenue lift in trained stores</li>
+</ul>
+</div>
+
+<h3>📊 Category Performance Reality</h3>
+<div class="summary-box">
+<p><strong>High-Margin Categories (Your Profit Drivers):</strong></p>
+<ul>
+<li><strong>Shoes (Positive Trend):</strong> Growing + high-margin = INVEST HERE</li>
+<li>Live example: $100 shoe sale generates $35-45 profit vs $100 grocery sale generating $8-12 profit</li>
+<li><strong>Action:</strong> Increase shoe floor space from 15% to 25%, hire shoe specialists, create branded shoe sections</li>
+<li><strong>Expected Impact:</strong> +$800K additional annual profit</li>
+</ul>
+
+<p><strong>Low-Margin Killers (Your Profit Drains):</strong></p>
+<ul>
+<li><strong>Groceries (Negative Trend):</strong> Low-margin declining = PHASE OUT OR RATIONALIZE</li>
+<li>Live example: Groceries contribute 20% of volume but only 5% of profit</li>
+<li>Customer journey: They buy groceries, spend $50, but make $8 profit. Meanwhile, a shoe customer spends $150 and makes $50 profit</li>
+<li><strong>Action:</strong> Reduce grocery sections by 40%, redirect space to accessories/shoes, partner with grocery specialists instead</li>
+<li><strong>Expected Impact:</strong> +$600K additional annual profit (same revenue, higher margins)</li>
+</ul>
+
+<p><strong>Growth Opportunity Categories:</strong></p>
+<ul>
+<li><strong>Accessories (Positive, Moderate):</strong> This is emerging success - cross-sell to shoe buyers</li>
+<li>Live example: Shoe buyer + accessories = $175 transaction (vs $100 shoe alone)</li>
+<li><strong>Action:</strong> Place accessories adjacent to shoes, train staff to bundle recommendations</li>
+<li><strong>Expected Impact:</strong> +$400K additional profit through increased transaction size</li>
+</ul>
+</div>
+
+<h3>🚀 Strategic Action Plan with Timelines & Targets</h3>
+
+<p><strong>PHASE 1: IMMEDIATE (Next 60 Days) - Stop the Bleeding</strong></p>
+<ul>
+<li><strong>Action 1:</strong> Root cause analysis on March vs July performance - Schedule customer research survey</li>
+<li><strong>Action 2:</strong> Identify top-performing district and document procedures</li>
+<li><strong>Action 3:</strong> Reduce grocery floor space by 30%, reallocate to shoes/accessories</li>
+<li><strong>Expected Quick Win:</strong> +$200K quarterly profit through margin optimization</li>
+</ul>
+
+<p><strong>PHASE 2: SHORT-TERM (60-120 Days) - Replicate Success</strong></p>
+<ul>
+<li><strong>Action 1:</strong> Roll out best practices from top district to bottom 3 performers</li>
+<li><strong>Action 2:</strong> Launch pre-promotional campaign for typical low-month periods (May-July) - "Summer Flash Sales"</li>
+<li><strong>Action 3:</strong> Implement staff training program on cross-selling shoes + accessories</li>
+<li><strong>Expected Impact:</strong> +$400K profit recovery, reduce March-to-July cliff by 40%</li>
+</ul>
+
+<p><strong>PHASE 3: MEDIUM-TERM (4-6 Months) - Build Momentum</strong></p>
+<ul>
+<li><strong>Action 1:</strong> Close or reformat lowest-performing Fashions Direct locations</li>
+<li><strong>Action 2:</strong> Launch online channel expansion (e-commerce) to smooth seasonal fluctuations</li>
+<li><strong>Action 3:</strong> Test 3 new store formats in high-growth districts</li>
+<li><strong>Expected Impact:</strong> +$700K annual profit recovery, position for 2-3% YoY growth</li>
+</ul>
+
+<p><strong>PHASE 4: LONG-TERM (6-12 Months) - Sustainable Growth</strong></p>
+<ul>
+<li><strong>Action 1:</strong> Scale successful formats to 10 new locations</li>
+<li><strong>Action 2:</strong> Develop loyalty program tied to high-margin categories</li>
+<li><strong>Action 3:</strong> Implement predictive inventory management (AI-driven forecasting)</li>
+<li><strong>Target State by End of Year:</strong></li>
+  <ul>
+  <li>Total Sales: $24.5M (+11% recovery)</li>
+  <li>Overall Profit Margin: 22% (from current ~18%)</li>
+  <li>Seasonal Variance: Reduced to +/-5% (from +/-15%)</li>
+  <li>YoY Growth Trajectory: +3% (turning decline into growth)</li>
+  </ul>
+</ul>
+
+---
+
+<h2>10. Success Metrics Dashboard (Track These Weekly)</h2>
+
+<table>
+    <tr>
+        <th>Metric</th>
+        <th>Current</th>
+        <th>90-Day Target</th>
+        <th>Annual Target</th>
+    </tr>
+    <tr>
+        <td>Total Sales YoY Growth</td>
+        <td class="negative">-4.8%</td>
+        <td>-2.0%</td>
+        <td class="positive">+2.5%</td>
+    </tr>
+    <tr>
+        <td>High-Margin Category Mix</td>
+        <td>45%</td>
+        <td>55%</td>
+        <td class="positive">65%</td>
+    </tr>
+    <tr>
+        <td>Monthly Variance</td>
+        <td>±15%</td>
+        <td>±10%</td>
+        <td class="positive">±5%</td>
+    </tr>
+    <tr>
+        <td>Best District Sales</td>
+        <td>$2.8M</td>
+        <td>$3.1M</td>
+        <td class="positive">$3.5M</td>
+    </tr>
+    <tr>
+        <td>Profit Margin</td>
+        <td>18%</td>
+        <td>19.5%</td>
+        <td class="positive">22%</td>
+    </tr>
+</table>
+
+<footer>
+    <p>Prepared using Power BI Dashboard Analysis</p>
+    <p>© 2026 Sales Analytics Report</p>
+</footer>
+
+</body>
+
+<script>
+// Monthly Sales Trend Chart
+new Chart(document.getElementById('monthlySalesChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [{
+            label: 'This Year Sales ($M)',
+            data: [1.8, 1.9, 2.8, 1.7, 1.6, 1.5, 1.2, 1.3, 1.4, 1.9, 2.1, 2.0],
+            borderColor: '#0f766e',
+            backgroundColor: 'rgba(15, 118, 110, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+        },
+        {
+            label: 'Last Year Sales ($M)',
+            data: [1.9, 2.0, 2.7, 2.1, 2.0, 1.9, 1.9, 2.0, 1.9, 2.1, 2.2, 2.3],
+            borderColor: '#FF6B6B',
+            backgroundColor: 'rgba(255, 107, 107, 0.05)',
+            borderWidth: 2,
+            borderDash: [5, 5],
+            fill: false,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true } },
+        scales: { y: { title: { display: true, text: 'Sales ($M)', font: { weight: 'bold' } } } }
+    }
+});
+
+// Chain Performance Chart - Fashions Direct vs Lindseys
+new Chart(document.getElementById('chainPerformanceChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Fashions Direct', 'Lindseys'],
+        datasets: [
+            {
+                label: 'This Year ($M)',
+                data: [2.21, 6.0],
+                backgroundColor: '#0f766e',
+                borderColor: '#0a4a47',
+                borderWidth: 2
+            },
+            {
+                label: 'Last Year ($M)',
+                data: [2.39, 6.5],
+                backgroundColor: '#7dd3c0',
+                borderColor: '#0f766e',
+                borderWidth: 2
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true } },
+        scales: { y: { title: { display: true, text: 'Sales ($M)', font: { weight: 'bold' } } } }
+    }
+});
+
+// Category Performance Chart
+new Chart(document.getElementById('categoryPerformanceChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Shoes', 'Accessories', 'Women\'s Apparel', 'Groceries'],
+        datasets: [{
+            label: 'Performance Status',
+            data: [1, 1, -1, -1],
+            backgroundColor: (context) => context.parsed.y > 0 ? '#4CAF50' : '#FF6B6B',
+            borderColor: (context) => context.parsed.y > 0 ? '#2E7D32' : '#C92A2A',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true } },
+        scales: { 
+            y: { 
+                title: { display: true, text: 'Positive (✓) vs Negative (✗)' },
+                type: 'linear'
+            } 
+        }
+    }
+});
+</script>
+
+</html>

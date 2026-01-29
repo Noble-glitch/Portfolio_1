@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation - E-Commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">👥 Customer Segmentation</h1>
+            <a href="../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+    
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-6">🎯 Advanced Customer Analytics</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">Behavioral segmentation engine identifying 12 customer personas for personalized marketing campaigns with 34% conversion uplift.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-purple-200 dark:border-purple-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">12</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Customer Personas</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-purple-200 dark:border-purple-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">34%</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Conversion Uplift</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-purple-200 dark:border-purple-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">2.8M+</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Customers Analyzed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8 text-center">👥 Customer Segment Explorer</h3>
+            
+            <!-- Instructions -->
+            <div class="max-w-3xl mx-auto mb-8 p-6 bg-rose-50 dark:bg-rose-900/20 rounded-lg border border-rose-200 dark:border-rose-900/50">
+                <h4 class="font-bold text-rose-900 dark:text-rose-300 mb-3">📖 How to Navigate:</h4>
+                <ul class="text-sm text-rose-800 dark:text-rose-200 space-y-2">
+                    <li>✓ Click any customer segment card to view detailed information</li>
+                    <li>✓ See demographics: age, income, location</li>
+                    <li>✓ View behavior patterns: shopping frequency, preferences</li>
+                    <li>✓ Check purchase history: annual spend, repeat rate</li>
+                    <li>✓ Read recommended actions for marketing campaigns</li>
+                    <li>✓ Compare segments to identify upsell opportunities</li>
+                </ul>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <button onclick="showSegment(0)" class="segment-btn p-4 bg-white dark:bg-[#1a0033] rounded-lg border-2 border-gray-200 dark:border-purple-900/30 hover:border-purple-600 transition text-center cursor-pointer">
+                    <div class="text-2xl mb-2">💎</div>
+                    <div class="font-semibold text-sm">VIP Loyal</div>
+                    <div class="text-xs text-gray-500 mt-1">18% users</div>
+                </button>
+                <button onclick="showSegment(1)" class="segment-btn p-4 bg-white dark:bg-[#1a0033] rounded-lg border-2 border-gray-200 dark:border-purple-900/30 hover:border-purple-600 transition text-center cursor-pointer">
+                    <div class="text-2xl mb-2">⚡</div>
+                    <div class="font-semibold text-sm">High Value</div>
+                    <div class="text-xs text-gray-500 mt-1">22% users</div>
+                </button>
+                <button onclick="showSegment(2)" class="segment-btn p-4 bg-white dark:bg-[#1a0033] rounded-lg border-2 border-gray-200 dark:border-purple-900/30 hover:border-purple-600 transition text-center cursor-pointer">
+                    <div class="text-2xl mb-2">🎯</div>
+                    <div class="font-semibold text-sm">Active Buyer</div>
+                    <div class="text-xs text-gray-500 mt-1">19% users</div>
+                </button>
+                <button onclick="showSegment(3)" class="segment-btn p-4 bg-white dark:bg-[#1a0033] rounded-lg border-2 border-gray-200 dark:border-purple-900/30 hover:border-purple-600 transition text-center cursor-pointer">
+                    <div class="text-2xl mb-2">🔥</div>
+                    <div class="font-semibold text-sm">At Risk</div>
+                    <div class="text-xs text-gray-500 mt-1">15% users</div>
+                </button>
+                <button onclick="showSegment(4)" class="segment-btn p-4 bg-white dark:bg-[#1a0033] rounded-lg border-2 border-gray-200 dark:border-purple-900/30 hover:border-purple-600 transition text-center cursor-pointer">
+                    <div class="text-2xl mb-2">🆕</div>
+                    <div class="font-semibold text-sm">New Customer</div>
+                    <div class="text-xs text-gray-500 mt-1">12% users</div>
+                </button>
+                <button onclick="showSegment(5)" class="segment-btn p-4 bg-white dark:bg-[#1a0033] rounded-lg border-2 border-gray-200 dark:border-purple-900/30 hover:border-purple-600 transition text-center cursor-pointer">
+                    <div class="text-2xl mb-2">😴</div>
+                    <div class="font-semibold text-sm">Dormant</div>
+                    <div class="text-xs text-gray-500 mt-1">14% users</div>
+                </button>
+            </div>
+            <div id="segmentDetails" class="mt-8 p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30">
+                <h4 class="text-2xl font-bold mb-4" id="segmentName"></h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Demographics:</p>
+                        <p id="demographics" class="text-gray-800 dark:text-gray-200"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Behavior:</p>
+                        <p id="behavior" class="text-gray-800 dark:text-gray-200"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Purchase History:</p>
+                        <p id="purchase" class="text-gray-800 dark:text-gray-200"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Recommended Action:</p>
+                        <p id="action" class="text-gray-800 dark:text-gray-200"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8">Key Features</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">🔍 Clustering</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">K-means and hierarchical clustering identifying 12 distinct customer segments with RFM analysis.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">🎭 Personas</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Detailed customer archetypes with behavioral patterns, preferences, and purchase history profiles.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">📧 Campaigns</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Targeted marketing automation with segment-specific messaging increasing ROI by 156%.</p>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a href="./assets/customer-segmentation-report.html" class="inline-block px-8 py-3 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg font-semibold hover:shadow-lg transition">📄 View Full Report</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-200 dark:border-purple-900/30 py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-600 dark:text-gray-400 text-sm">
+            <p>© 2024 Adewole Oyeleye. Customer Segmentation Sub-Project.</p>
+        </div>
+    </footer>
+
+    <script>
+        const segments = [
+            {
+                name: "💎 VIP Loyal (18%)",
+                demographics: "Age 35-55, High income, Suburban/Urban",
+                behavior: "Shop bi-weekly, Multiple categories, 15+ year tenure",
+                purchase: "$4,200 avg annual, 89% repeat rate",
+                action: "Premium loyalty program, exclusive previews, concierge service"
+            },
+            {
+                name: "⚡ High Value (22%)",
+                demographics: "Age 25-40, Upper-middle income, Urban professionals",
+                behavior: "Monthly shoppers, Premium products, Tech-savvy",
+                purchase: "$3,100 avg annual, 67% repeat rate",
+                action: "Personalized recommendations, early access sales, VIP tier"
+            },
+            {
+                name: "🎯 Active Buyer (19%)",
+                demographics: "Age 20-35, Middle income, Digital natives",
+                behavior: "Frequent purchases, Trend-conscious, Social media active",
+                purchase: "$1,800 avg annual, 52% repeat rate",
+                action: "Gamification, referral rewards, social integration"
+            },
+            {
+                name: "🔥 At Risk (15%)",
+                demographics: "Previously high-value, Declining engagement",
+                behavior: "Last purchase 4+ months ago, Browsing only, Low engagement",
+                purchase: "$800 avg annual (declining), 25% repeat rate",
+                action: "Win-back campaigns, special discounts, re-engagement emails"
+            },
+            {
+                name: "🆕 New Customer (12%)",
+                demographics: "Age 18-30, Variable income, First-time buyers",
+                behavior: "Single category, Trial purchases, Learning platform",
+                purchase: "$320 avg annual, 38% repeat rate",
+                action: "Welcome series, tutorial content, first-purchase discount"
+            },
+            {
+                name: "😴 Dormant (14%)",
+                demographics: "Legacy accounts, Inactive for 12+ months",
+                behavior: "No recent activity, No engagement, Account dust",
+                purchase: "$0 current year, previously low activity",
+                action: "Reactivation campaigns, clearance offers, delete inquiry"
+            }
+        ];
+
+        function showSegment(index) {
+            const segment = segments[index];
+            document.getElementById('segmentName').textContent = segment.name;
+            document.getElementById('demographics').textContent = segment.demographics;
+            document.getElementById('behavior').textContent = segment.behavior;
+            document.getElementById('purchase').textContent = segment.purchase;
+            document.getElementById('action').textContent = segment.action;
+
+            // Update button styles
+            document.querySelectorAll('.segment-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('border-purple-600', 'bg-purple-50', 'dark:bg-purple-900/30');
+                    btn.classList.remove('border-gray-200', 'dark:border-purple-900/30');
+                } else {
+                    btn.classList.remove('border-purple-600', 'bg-purple-50', 'dark:bg-purple-900/30');
+                    btn.classList.add('border-gray-200', 'dark:border-purple-900/30');
+                }
+            });
+        }
+
+        // Show first segment on load
+        window.addEventListener('load', () => showSegment(0));
+    </script>

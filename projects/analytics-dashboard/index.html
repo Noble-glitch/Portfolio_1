@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboards - Adewole Oyeleye</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../../images/A-icons8-a-64.png" type="image/x-icon">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-12px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .dark .modal-content {
+            background: #11001F;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #000;
+        }
+
+        .dark .close-btn:hover {
+            color: #fff;
+        }
+    </style>
+
+</head>
+
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="../../" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-orange-500 flex items-center justify-center text-white font-bold text-sm">A</div>
+                    <span class="font-bold text-lg hidden sm:inline gradient-text">Adewole</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <button id="themeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-purple-900/30 hover:bg-gray-200 dark:hover:bg-purple-900/50 transition">
+                        <span id="themeIcon" class="text-lg">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center">
+                <h1 class="text-5xl sm:text-6xl font-bold mb-6 leading-tight">📊 Analytics Dashboards</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+                    Explore my collection of data analytics dashboards showcasing real-world business insights, performance tracking, and data-driven decision making.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboards Gallery -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center">Featured Dashboards</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dashboard 1: Apple Emissions -->
+                <div class="dashboard-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 shadow-lg hover:shadow-2xl transition cursor-pointer" onclick="openModal('dashboard1')">
+                    <div class="h-40 bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center text-6xl">🍎</div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Apple Emissions & Revenue</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Comprehensive analysis of Apple's environmental performance in relation to revenue and workforce metrics from 2015-2022.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs rounded-full font-semibold">Power BI</span>
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs rounded-full font-semibold">Environmental</span>
+                        </div>
+                        <button class="text-purple-600 dark:text-orange-500 font-semibold hover:text-purple-700 transition">View Details →</button>
+                    </div>
+                </div>
+
+                <!-- Dashboard 2: Store Sales -->
+                <div class="dashboard-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 shadow-lg hover:shadow-2xl transition cursor-pointer" onclick="openModal('dashboard2')">
+                    <div class="h-40 bg-gradient-to-br from-teal-400 to-blue-500 flex items-center justify-center text-6xl">🏪</div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Store Sales Performance</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Year-over-year sales analysis with monthly variance, district performance, and category-level insights across all stores.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 text-xs rounded-full font-semibold">Power BI</span>
+                            <span class="px-3 py-1 bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 text-xs rounded-full font-semibold">Sales</span>
+                        </div>
+                        <button class="text-purple-600 dark:text-orange-500 font-semibold hover:text-purple-700 transition">View Details →</button>
+                    </div>
+                </div>
+
+                <!-- Dashboard 3: Competitive Marketing -->
+                <div class="dashboard-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 shadow-lg hover:shadow-2xl transition cursor-pointer" onclick="openModal('dashboard3')">
+                    <div class="h-40 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center text-6xl">📈</div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Competitive Marketing Analysis</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Multi-channel ROI analysis covering online, social media, retail stores, and outlet performance with product insights.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs rounded-full font-semibold">Power BI</span>
+                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs rounded-full font-semibold">Marketing</span>
+                        </div>
+                        <button class="text-purple-600 dark:text-orange-500 font-semibold hover:text-purple-700 transition">View Details →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal 1: Apple Emissions -->
+    <div id="dashboard1Modal" class="modal">
+        <div class="modal-content w-full md:w-4/5 lg:w-3/4">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="text-3xl font-bold gradient-text">Apple Emissions & Revenue Analysis</h2>
+                    <span class="close-btn" onclick="closeModal('dashboard1')">&times;</span>
+                </div>
+
+                <div class="mb-8">
+                    <img src="./assets/dashboard-1/Apple Emission Dashboard wit PowerBI.PNG" alt="Apple Emissions Dashboard" class="w-full rounded-lg mb-4 border border-gray-300 dark:border-gray-600">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="p-6 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-900/30">
+                        <h3 class="text-xl font-bold mb-4 text-green-700 dark:text-green-400">📊 Key Metrics</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><strong>Time Period:</strong> 2015 – 2022</li>
+                            <li><strong>Total Emissions:</strong> -1M (Net Negative)</li>
+                            <li><strong>Total Revenue:</strong> $2M+</li>
+                            <li><strong>Total Employees:</strong> 1M+</li>
+                            <li><strong>Emissions per Revenue:</strong> 94.65</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-900/30">
+                        <h3 class="text-xl font-bold mb-4 text-blue-700 dark:text-blue-400">💡 Key Insights</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>✓ Net negative emissions achieved</li>
+                            <li>✓ Revenue growth decoupled from emissions</li>
+                            <li>✓ Sustainable scaling with workforce growth</li>
+                            <li>✓ Balanced mitigation across operations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-900/30 mb-8">
+                    <h3 class="text-xl font-bold mb-4">🎯 Dashboard Features</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Visualizations</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Emissions vs Revenue Line Chart</li>
+                                <li>• Emissions by Category Bar Chart</li>
+                                <li>• Revenue & Emissions Bubble Chart</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Data Coverage</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Product Lifecycle Emissions</li>
+                                <li>• Corporate Operations Data</li>
+                                <li>• Carbon Removals & Gross Emissions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border border-emerald-200 dark:border-emerald-900/30 mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-emerald-700 dark:text-emerald-400">🔍 Insights & Recommendations</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-bold mb-2">Key Insights:</h4>
+                            <ul class="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>• Achieved net-negative emissions while scaling revenue - a remarkable sustainability milestone</li>
+                                <li>• Successfully decoupled business growth from environmental impact</li>
+                                <li>• Revenue growth ($2M+) shows profitability isn't compromised by sustainability</li>
+                                <li>• 1M+ employee base managed while improving environmental metrics</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-2">Strategic Recommendations:</h4>
+                            <ul class="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>✓ Continue current sustainability initiatives - proven effectiveness</li>
+                                <li>✓ Expand carbon removal programs across more product categories</li>
+                                <li>✓ Communicate sustainability story to attract ESG-focused investors</li>
+                                <li>✓ Set ambitious 2030 targets leveraging this strong foundation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-gray-100 dark:bg-gray-800 rounded-lg text-center">
+                    <a href="./assets/dashboard-1/Apple_Emissions_Analysis_Report.html" target="_blank" class="text-purple-600 dark:text-orange-500 font-semibold hover:underline">📄 View Full Detailed Report →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Store Sales -->
+    <div id="dashboard2Modal" class="modal">
+        <div class="modal-content w-full md:w-4/5 lg:w-3/4">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="text-3xl font-bold gradient-text">Store Sales Performance Dashboard</h2>
+                    <span class="close-btn" onclick="closeModal('dashboard2')">&times;</span>
+                </div>
+
+                <div class="mb-8 space-y-4">
+                    <img src="./assets/dashboard-2/Store Report Overview.png" alt="Store Report Overview" class="w-full rounded-lg border border-gray-300 dark:border-gray-600">
+                    <img src="./assets/dashboard-2/New Store.png" alt="New Store Dashboard" class="w-full rounded-lg border border-gray-300 dark:border-gray-600">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="p-6 bg-teal-50 dark:bg-teal-900/20 rounded-lg border border-teal-200 dark:border-teal-900/30">
+                        <h3 class="text-xl font-bold mb-4 text-teal-700 dark:text-teal-400">📊 Sales Performance</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><strong>This Year Total:</strong> $22M</li>
+                            <li><strong>Last Year Total:</strong> $23.13M</li>
+                            <li><strong>Variance:</strong> -4.8% YoY</li>
+                            <li><strong>Strongest Month:</strong> March</li>
+                            <li><strong>Challenge:</strong> Mid-year decline</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg border border-cyan-200 dark:border-cyan-900/30">
+                        <h3 class="text-xl font-bold mb-4 text-cyan-700 dark:text-cyan-400">💡 Key Insights</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>✓ Performance varies by district</li>
+                            <li>✓ Strong category performance identified</li>
+                            <li>✓ Seasonal patterns visible</li>
+                            <li>✓ Opportunity for optimization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-900/30 mb-8">
+                    <h3 class="text-xl font-bold mb-4">🎯 Dashboard Features</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Analysis Metrics</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• YoY Sales Comparison</li>
+                                <li>• Monthly Sales Variance</li>
+                                <li>• District Performance</li>
+                                <li>• Category Breakdown</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Visualizations</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Sales Trend Charts</li>
+                                <li>• District Comparison</li>
+                                <li>• Monthly Performance</li>
+                                <li>• Store Details Tables</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg border border-cyan-200 dark:border-cyan-900/30 mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-cyan-700 dark:text-cyan-400">🔍 Insights & Recommendations</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-bold mb-2">Key Insights:</h4>
+                            <ul class="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>• YoY decline of 4.8% ($1.13M) indicates performance challenges</li>
+                                <li>• Strong March performance shows seasonal opportunities</li>
+                                <li>• Mid-year decline is offsetting early gains - critical concern</li>
+                                <li>• District-level variance suggests uneven performance across locations</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-2">Strategic Recommendations:</h4>
+                            <ul class="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>✓ Investigate root causes of mid-year decline immediately</li>
+                                <li>✓ Leverage March success formula for other months</li>
+                                <li>✓ Focus on underperforming districts for targeted interventions</li>
+                                <li>✓ Implement sales optimization strategies to reverse YoY decline</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-gray-100 dark:bg-gray-800 rounded-lg text-center">
+                    <a href="./assets/dashboard-2/store.html" target="_blank" class="text-purple-600 dark:text-orange-500 font-semibold hover:underline">📄 View Full Detailed Report →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Competitive Marketing -->
+    <div id="dashboard3Modal" class="modal">
+        <div class="modal-content w-full md:w-4/5 lg:w-3/4">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 class="text-3xl font-bold gradient-text">Competitive Marketing Analysis</h2>
+                    <span class="close-btn" onclick="closeModal('dashboard3')">&times;</span>
+                </div>
+
+                <div class="mb-8 space-y-4">
+                    <img src="./assets/dashboard-3/Executives Dashboard.png" alt="Executives Dashboard" class="w-full rounded-lg border border-gray-300 dark:border-gray-600">
+                    <img src="./assets/dashboard-3/Top 10 Dashboard.png" alt="Top 10 Products" class="w-full rounded-lg border border-gray-300 dark:border-gray-600">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="p-6 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-900/30">
+                        <h3 class="text-xl font-bold mb-4 text-orange-700 dark:text-orange-400">📊 Performance Metrics</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li><strong>Total Sales:</strong> $32K</li>
+                            <li><strong>Online Sales:</strong> $15K (46%)</li>
+                            <li><strong>Social Media:</strong> $9.26K (29%)</li>
+                            <li><strong>Stores:</strong> $6.7K</li>
+                            <li><strong>Overall ROI:</strong> 12%</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-900/30">
+                        <h3 class="text-xl font-bold mb-4 text-red-700 dark:text-red-400">💡 Key Insights</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>✓ Online dominates (46% of revenue)</li>
+                            <li>✓ High-ROI products identified</li>
+                            <li>✓ Strong Q4 seasonal peaks</li>
+                            <li>✓ Scaling opportunity for high-ROI</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-900/30 mb-8">
+                    <h3 class="text-xl font-bold mb-4">🎯 Dashboard Features</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Channel Analysis</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Multi-Channel Performance</li>
+                                <li>• Online Sales Dominance</li>
+                                <li>• Social Media Contribution</li>
+                                <li>• Retail & Outlet Trends</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Product & Regional</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Top 10 Products Analysis</li>
+                                <li>• ROI by Product</li>
+                                <li>• Regional Performance</li>
+                                <li>• Seasonal Patterns</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-amber-50 dark:bg-amber-900/20 rounded-lg border border-amber-200 dark:border-amber-900/30 mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-amber-700 dark:text-amber-400">🔍 Insights & Recommendations</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-bold mb-2">Key Insights:</h4>
+                            <ul class="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>• Online channel dominates with 46% of total sales ($15K)</li>
+                                <li>• Pomum UM-05 demonstrates exceptional 700% ROI potential</li>
+                                <li>• Social media (29%) is second but underutilized vs potential</li>
+                                <li>• Overall 12% ROI shows room for optimization across channels</li>
+                                <li>• Q4 seasonal peaks indicate strong opportunity for scaling</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-2">Strategic Recommendations:</h4>
+                            <ul class="text-sm space-y-1 text-gray-700 dark:text-gray-300">
+                                <li>✓ Scale online channel investment - proven high performer</li>
+                                <li>✓ Accelerate promotion of Pomum UM-05 across all channels</li>
+                                <li>✓ Increase social media budget - highest potential for growth</li>
+                                <li>✓ Prepare for Q4 surge with inventory/staffing planning</li>
+                                <li>✓ Optimize retail/outlet channels to improve underperformance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-gray-100 dark:bg-gray-800 rounded-lg text-center">
+                    <a href="./assets/dashboard-3/Competitive_Marketing_Analysis_Report.html" target="_blank" class="text-purple-600 dark:text-orange-500 font-semibold hover:underline">📄 View Full Detailed Report →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 dark:border-purple-900/30 py-12 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-600 dark:text-gray-400">
+            <p>© 2024 Adewole Oyeleye. All dashboards built with Power BI.</p>
+            <p class="mt-2 text-sm">
+                <a href="../../#projects" class="text-purple-600 dark:text-orange-500 hover:underline">← Back to Projects</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+
+            function initTheme() {
+                const isDark = localStorage.getItem('darkMode') === 'true';
+                if (isDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = '☀️';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = '🌙';
+                }
+            }
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const isDark = html.classList.toggle('dark');
+                    localStorage.setItem('darkMode', isDark);
+                    themeIcon.textContent = isDark ? '☀️' : '🌙';
+                });
+            }
+
+            initTheme();
+        });
+
+        // Modal Functions
+        function openModal(dashboardId) {
+            const modal = document.getElementById(dashboardId + 'Modal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(dashboardId) {
+            const modal = document.getElementById(dashboardId + 'Modal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        };
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

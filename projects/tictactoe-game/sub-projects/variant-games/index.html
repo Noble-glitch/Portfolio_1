@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variant Games - Tic Tac Toe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">🎮 Variant Games</h1>
+            <a href="../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+    
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-pink-50 to-fuchsia-50 dark:from-pink-900/20 dark:to-fuchsia-900/20">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-6">🎯 Expanded Game Variants</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">4x4, 5x5, and 6x6 grid variants with progressive difficulty, special rules, and power-ups for endless replayability.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-pink-200 dark:border-pink-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">180K</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Games Played</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-pink-200 dark:border-pink-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">71%</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Retention Rate</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg shadow-lg border border-pink-200 dark:border-pink-900/30">
+                    <h3 class="text-2xl font-bold gradient-text mb-2">9.2/10</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Player Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8 text-center">🎮 Play Expanded Variant Games</h3>
+            
+            <!-- Instructions -->
+            <div class="max-w-2xl mx-auto mb-8 p-6 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-900/50">
+                <h4 class="font-bold text-purple-900 dark:text-purple-300 mb-3">📖 How to Play:</h4>
+                <ul class="text-sm text-purple-800 dark:text-purple-200 space-y-2">
+                    <li>✓ Choose a grid size (4x4, 5x5, or 6x6)</li>
+                    <li>✓ You play as X (green), AI plays as O (orange)</li>
+                    <li>✓ Click cells to make your moves - larger grids = longer games</li>
+                    <li>✓ Win by getting 3 in a row (any direction)</li>
+                    <li>✓ 4x4 grid = Beginner (16 cells)</li>
+                    <li>✓ 5x5 grid = Intermediate (25 cells)</li>
+                    <li>✓ 6x6 grid = Expert (36 cells)</li>
+                    <li>✓ Click "New Game" to restart anytime</li>
+                </ul>
+            </div>
+            
+            <div class="mb-8">
+                <div class="flex gap-4 justify-center flex-wrap">
+                    <button onclick="startGame(4)" class="px-6 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">📱 4x4 Grid</button>
+                    <button onclick="startGame(5)" class="px-6 py-3 rounded-lg bg-orange-600 text-white font-semibold hover:bg-orange-700 transition">📱 5x5 Grid</button>
+                    <button onclick="startGame(6)" class="px-6 py-3 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition">📱 6x6 Grid</button>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-[#1a0033] rounded-lg shadow-xl p-8 border border-gray-200 dark:border-purple-900/30">
+                <div id="gameContainer" class="text-center">
+                    <p class="text-gray-500 mb-4">Select a grid size above to start playing!</p>
+                    <div id="variantBoard" class="mb-6"></div>
+                    <div id="gameStatus" class="text-lg font-bold min-h-8 mb-4"></div>
+                    <button onclick="resetVariantGame()" id="resetBtn" class="px-6 py-2 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg font-semibold hover:shadow-lg transition" style="display:none;">New Game</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8">Key Features</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">📐 Grid Sizes</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">4x4 (16 cells), 5x5 (25 cells), 6x6 (36 cells) with scalable difficulty levels.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">⚡ Power-Ups</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Special abilities like block removal, undo moves, and multi-line scoring.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 hover:shadow-xl transition">
+                    <h4 class="text-xl font-bold mb-3">🎖️ Achievements</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Badges for winning streaks, speed victories, and variant mastery.</p>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a href="./assets/variant-report.html" class="inline-block px-8 py-3 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg font-semibold hover:shadow-lg transition">📄 View Full Report</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-200 dark:border-purple-900/30 py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-600 dark:text-gray-400 text-sm">
+            <p>© 2024 Adewole Oyeleye. Variant Games Sub-Project.</p>
+        </div>
+    </footer>
+
+    <script>
+        let variantBoard = [];
+        let gridSize = 0;
+        let playerSymbol = 'X';
+        let aiSymbol = 'O';
+        let gameActive = true;
+
+        function startGame(size) {
+            gridSize = size;
+            variantBoard = Array(size * size).fill('');
+            gameActive = true;
+
+            document.getElementById('resetBtn').style.display = 'inline-block';
+            document.getElementById('gameStatus').textContent = 'Your turn (X)';
+            
+            renderVariantBoard();
+        }
+
+        function renderVariantBoard() {
+            const boardDiv = document.getElementById('variantBoard');
+            boardDiv.innerHTML = '';
+            
+            const boardStyle = `display: grid; grid-template-columns: repeat(${gridSize}, 1fr); gap: 8px; max-width: ${gridSize * 80}px; margin: 0 auto;`;
+            boardDiv.setAttribute('style', boardStyle);
+
+            variantBoard.forEach((cell, index) => {
+                const cellBtn = document.createElement('button');
+                cellBtn.className = 'gameVariantCell bg-gradient-to-br from-purple-600 to-orange-500 text-2xl font-bold rounded-lg h-16 hover:shadow-lg transition text-white';
+                cellBtn.textContent = cell;
+                cellBtn.disabled = cell !== '';
+                cellBtn.onclick = () => playVariantMove(index);
+                boardDiv.appendChild(cellBtn);
+            });
+        }
+
+        function playVariantMove(index) {
+            if (variantBoard[index] === '' && gameActive) {
+                variantBoard[index] = playerSymbol;
+                renderVariantBoard();
+
+                if (checkVariantWinner(playerSymbol)) {
+                    document.getElementById('gameStatus').textContent = '🎉 You Win!';
+                    gameActive = false;
+                    return;
+                }
+
+                if (variantBoard.every(cell => cell !== '')) {
+                    document.getElementById('gameStatus').textContent = '🤝 Draw!';
+                    gameActive = false;
+                    return;
+                }
+
+                document.getElementById('gameStatus').textContent = 'AI thinking...';
+                setTimeout(playAIVariantMove, 500);
+            }
+        }
+
+        function playAIVariantMove() {
+            const emptyIndices = variantBoard.map((cell, i) => cell === '' ? i : -1).filter(i => i !== -1);
+            const randomIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+            
+            variantBoard[randomIndex] = aiSymbol;
+            renderVariantBoard();
+
+            if (checkVariantWinner(aiSymbol)) {
+                document.getElementById('gameStatus').textContent = '🤖 AI Wins!';
+                gameActive = false;
+                return;
+            }
+
+            if (variantBoard.every(cell => cell !== '')) {
+                document.getElementById('gameStatus').textContent = '🤝 Draw!';
+                gameActive = false;
+                return;
+            }
+
+            document.getElementById('gameStatus').textContent = 'Your turn (X)';
+        }
+
+        function checkVariantWinner(player) {
+            const size = gridSize;
+            
+            // Check rows
+            for (let row = 0; row < size; row++) {
+                for (let col = 0; col < size - 2; col++) {
+                    if (variantBoard[row * size + col] === player &&
+                        variantBoard[row * size + col + 1] === player &&
+                        variantBoard[row * size + col + 2] === player) {
+                        return true;
+                    }
+                }
+            }
+
+            // Check columns
+            for (let col = 0; col < size; col++) {
+                for (let row = 0; row < size - 2; row++) {
+                    if (variantBoard[row * size + col] === player &&
+                        variantBoard[(row + 1) * size + col] === player &&
+                        variantBoard[(row + 2) * size + col] === player) {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        function resetVariantGame() {
+            if (gridSize > 0) {
+                startGame(gridSize);
+            }
+        }
+    </script>

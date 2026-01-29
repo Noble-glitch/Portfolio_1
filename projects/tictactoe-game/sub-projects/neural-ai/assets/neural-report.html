@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural AI Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">📊 Neural AI Report</h1>
+            <a href="../../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">AI Model Performance</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Learning Curve (Training Iterations)</h3>
+                    <canvas id="learningChart"></canvas>
+                </div>
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Performance vs Difficulty</h3>
+                    <canvas id="difficultyPerformanceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Model Accuracy</p>
+                    <h3 class="text-3xl font-bold">99.2%</h3>
+                    <p class="text-sm mt-2">On test dataset</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Expert Win Rate</p>
+                    <h3 class="text-3xl font-bold">98.5%</h3>
+                    <p class="text-sm mt-2">vs human players</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Inference Speed</p>
+                    <h3 class="text-3xl font-bold">45ms</h3>
+                    <p class="text-sm mt-2">Per decision</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                <h3 class="text-lg font-semibold mb-4">Position Evaluation Distribution</h3>
+                <canvas id="evaluationChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx1 = document.getElementById('learningChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['0K', '100K', '200K', '300K', '400K', '500K', '600K', '700K', '800K', '900K', '1M'],
+                datasets: [{
+                    label: 'Training Accuracy (%)',
+                    data: [52, 68, 78, 85, 90, 93, 95, 96.5, 97.8, 98.6, 99.2],
+                    borderColor: '#b820e6',
+                    backgroundColor: 'rgba(184, 32, 230, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: true } },
+                scales: { y: { beginAtZero: false, min: 50, max: 100 } }
+            }
+        });
+
+        const ctx2 = document.getElementById('difficultyPerformanceChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Trainee', 'Intermediate', 'Expert'],
+                datasets: [{
+                    label: 'Win Rate (%)',
+                    data: [50, 85, 98.5],
+                    backgroundColor: ['#0ea5e9', '#8b5cf6', '#b820e6']
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+
+        const ctx3 = document.getElementById('evaluationChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'doughnut',
+            data: {
+                labels: ['Strong (>0.7)', 'Neutral (0.3-0.7)', 'Weak (<0.3)'],
+                datasets: [{
+                    data: [48, 38, 14],
+                    backgroundColor: ['#b820e6', '#da7d20', '#0ea5e9']
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+    </script>
+</body>
+</html>

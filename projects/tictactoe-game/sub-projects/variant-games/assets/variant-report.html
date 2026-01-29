@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variant Games Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">📊 Variant Games Report</h1>
+            <a href="../../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">Game Variant Performance</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Plays per Variant</h3>
+                    <canvas id="variantChart"></canvas>
+                </div>
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Win Rates by Grid Size</h3>
+                    <canvas id="winrateChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Monthly Plays</p>
+                    <h3 class="text-3xl font-bold">180K</h3>
+                    <p class="text-sm mt-2">↑ 67% growth</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Avg Session Duration</p>
+                    <h3 class="text-3xl font-bold">12.5m</h3>
+                    <p class="text-sm mt-2">↑ Higher engagement</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Month Retention</p>
+                    <h3 class="text-3xl font-bold">71%</h3>
+                    <p class="text-sm mt-2">↑ Strong stickiness</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                <h3 class="text-lg font-semibold mb-4">Difficulty Impact on Completion</h3>
+                <canvas id="difficultyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx1 = document.getElementById('variantChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: ['4x4 Grid', '5x5 Grid', '6x6 Grid', 'Power-ups Mode'],
+                datasets: [{
+                    data: [42, 35, 18, 5],
+                    backgroundColor: ['#b820e6', '#da7d20', '#0ea5e9', '#8b5cf6']
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        const ctx2 = document.getElementById('winrateChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['4x4', '5x5', '6x6'],
+                datasets: [{
+                    label: 'Win Rate (%)',
+                    data: [48, 42, 38],
+                    backgroundColor: '#b820e6'
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true, max: 60 } } }
+        });
+
+        const ctx3 = document.getElementById('difficultyChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'line',
+            data: {
+                labels: ['Easy', 'Medium', 'Hard', 'Extreme'],
+                datasets: [{
+                    label: 'Completion Rate (%)',
+                    data: [95, 78, 52, 28],
+                    borderColor: '#b820e6',
+                    backgroundColor: 'rgba(184, 32, 230, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: true } },
+                scales: { y: { beginAtZero: true, max: 100 } }
+            }
+        });
+    </script>
+</body>
+</html>

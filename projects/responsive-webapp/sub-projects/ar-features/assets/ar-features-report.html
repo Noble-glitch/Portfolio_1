@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Features Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <h1 class="text-xl font-bold gradient-text">📊 AR Features Report</h1>
+            <a href="../../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">← Back</a>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">WebAR Performance Metrics</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Engagement Metrics (Monthly)</h3>
+                    <canvas id="engagementChart"></canvas>
+                </div>
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h3 class="text-lg font-semibold mb-4">Device Compatibility</h3>
+                    <canvas id="deviceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Monthly Active Users</p>
+                    <h3 class="text-3xl font-bold">1.2M</h3>
+                    <p class="text-sm mt-2">↑ 45% MoM</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Avg Session Duration</p>
+                    <h3 class="text-3xl font-bold">45sec</h3>
+                    <p class="text-sm mt-2">↑ 3x vs web</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600 to-orange-500 p-6 rounded-lg text-white">
+                    <p class="text-sm opacity-80">Purchase Conversion</p>
+                    <h3 class="text-3xl font-bold">92%</h3>
+                    <p class="text-sm mt-2">↑ 2.8x vs traditional</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                <h3 class="text-lg font-semibold mb-4">Platform Distribution</h3>
+                <canvas id="platformChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx1 = document.getElementById('engagementChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: [{
+                    label: 'Session Count',
+                    data: [250000, 420000, 680000, 1200000],
+                    borderColor: '#b820e6',
+                    backgroundColor: 'rgba(184, 32, 230, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: true } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        const ctx2 = document.getElementById('deviceChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['iOS', 'Android', 'Web', 'Headsets'],
+                datasets: [{
+                    data: [35, 42, 18, 5],
+                    backgroundColor: ['#b820e6', '#da7d20', '#0ea5e9', '#8b5cf6']
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        const ctx3 = document.getElementById('platformChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: ['iOS', 'Android', 'Web'],
+                datasets: [{
+                    label: 'Users (%)',
+                    data: [35, 42, 23],
+                    backgroundColor: '#b820e6'
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true, max: 50 } } }
+        });
+    </script>
+</body>
+</html>

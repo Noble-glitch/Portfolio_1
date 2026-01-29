@@ -1,0 +1,335 @@
+/* ===== Professional Styles for Portfolio ===== */
+
+/* Root Variables */
+:root {
+    --primary-gradient: linear-gradient(135deg, #b820e6 0%, #da7d20 100%);
+    --primary-color: #b820e6;
+    --secondary-color: #da7d20;
+    --dark-bg: #11001F;
+    --dark-hover: #2a004a;
+    --light-hover: #fcf4ff;
+    --border-color: #e5e7eb;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --transition-smooth: all 0.3s ease-in-out;
+}
+
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    line-height: 2;
+    overflow-x: hidden;
+    transition: var(--transition-smooth);
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b820e6;
+    border-radius: 6px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #da7d20;
+    background-clip: content-box;
+}
+
+/* Dark mode scrollbar */
+::-webkit-scrollbar-thumb {
+    background: #7c3aed;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #da7d20;
+}
+
+/* ===== FORM ELEMENTS ===== */
+input, textarea, select {
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(184, 32, 230, 0.1);
+}
+
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+    background-color: white;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* Dark mode form elements */
+.dark input[type="text"],
+.dark input[type="email"],
+.dark textarea,
+.dark select {
+    background-color: rgba(42, 0, 74, 0.3);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* ===== BUTTONS ===== */
+button, a.button, input[type="submit"] {
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+button:hover, a.button:hover {
+    transform: translateY(-2px);
+}
+
+button:active, a.button:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 24px;
+    border: none;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    padding: 12px 24px;
+    border-radius: 24px;
+}
+
+.btn-secondary:hover {
+    background: var(--light-hover);
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Ovo', serif;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: white;
+}
+
+p {
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+.dark p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+/* ===== CARDS & COMPONENTS ===== */
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.dark .card {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+nav.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow-md);
+}
+
+.dark nav.scrolled {
+    background: rgba(17, 0, 31, 0.95);
+}
+
+/* ===== SECTIONS ===== */
+section {
+    padding: 60px 20px;
+}
+
+section.gradient-bg {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(184, 32, 230, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(184, 32, 230, 0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+/* ===== UTILITIES ===== */
+.gradient-text {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.shadow-primary {
+    box-shadow: 0 4px 55px rgba(184, 32, 230, 0.15);
+}
+
+.blur-backdrop {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ===== RESPONSIVE UTILITIES ===== */
+@media (max-width: 768px) {
+    section {
+        padding: 40px 16px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    button, a.button {
+        padding: 10px 16px;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    nav, footer {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+}
