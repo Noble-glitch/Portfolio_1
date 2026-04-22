@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation Workflows - Adewole Oyeleye</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../../images/A-icons8-a-64.png" type="image/x-icon">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .workflow-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-12px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .dark .modal-content {
+            background: #11001F;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #000;
+        }
+
+        .dark .close-btn:hover {
+            color: #fff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #b820e6;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #da7d20;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #da7d20;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .whatsapp-float > div {
+            width: 3.5rem;
+            height: 3.5rem;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float > div:hover {
+            background-color: #128C7E;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .whatsapp-float > span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #25D366;
+            background: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .whatsapp-float > span {
+            background: #11001F;
+            color: #25D366;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .whatsapp-float:hover svg {
+            animation: bounce 0.6s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="../../index.html" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-orange-500 flex items-center justify-center text-white font-bold text-sm">AO</div>
+                    <span class="font-bold text-lg hidden sm:inline gradient-text">Adewole Oyeleye</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <button id="themeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-purple-900/30 hover:bg-gray-200 dark:hover:bg-purple-900/50 transition">
+                        <span id="themeIcon" class="text-lg">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-cyan-50/50 to-transparent dark:from-cyan-900/10 dark:to-transparent">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="inline-block px-4 py-2 rounded-full bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-400 text-sm font-semibold mb-4">🤖 AI Automation</span>
+                <h1 class="text-4xl sm:text-5xl font-bold mb-6">AI Automation Workflows</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Intelligent automation solutions that streamline business processes, enhance productivity, and leverage the power of AI to transform how you work.
+                </p>
+            </div>
+
+            <!-- Tech Stack Badges -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <span class="px-4 py-2 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-400 rounded-full font-semibold text-sm">n8n</span>
+                <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-full font-semibold text-sm">Make (Integromat)</span>
+                <span class="px-4 py-2 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 rounded-full font-semibold text-sm">Zapier</span>
+                <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full font-semibold text-sm">LangChain</span>
+                <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full font-semibold text-sm">OpenAI</span>
+                <span class="px-4 py-2 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400 rounded-full font-semibold text-sm">Python</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflows Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Automation Workflows</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Workflow 1 -->
+                <div class="workflow-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 p-6 cursor-pointer" onclick="openModal('workflow1')">
+                    <div class="h-32 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-lg flex items-center justify-center text-5xl mb-4">📧</div>
+                    <h3 class="text-xl font-bold mb-2">Email Automation</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                        Automated email responses, follow-ups, and lead nurturing workflows using AI-powered categorization and personalization.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-400 text-xs rounded-full">n8n</span>
+                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs rounded-full">AI</span>
+                    </div>
+                </div>
+
+                <!-- Workflow 2 -->
+                <div class="workflow-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 p-6 cursor-pointer" onclick="openModal('workflow2')">
+                    <div class="h-32 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center text-5xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2">Data Sync & Reporting</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                        Automated data synchronization between multiple platforms with scheduled reports and AI-generated insights.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs rounded-full">Make</span>
+                        <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs rounded-full">API</span>
+                    </div>
+                </div>
+
+                <!-- Workflow 3 -->
+                <div class="workflow-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 p-6 cursor-pointer" onclick="openModal('workflow3')">
+                    <div class="h-32 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center text-5xl mb-4">💬</div>
+                    <h3 class="text-xl font-bold mb-2">AI Chatbot Integration</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                        Intelligent chatbot workflows that handle customer inquiries, provide support, and escalate complex issues.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs rounded-full">Zapier</span>
+                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs rounded-full">LangChain</span>
+                    </div>
+                </div>
+
+                <!-- Workflow 4 -->
+                <div class="workflow-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 p-6 cursor-pointer" onclick="openModal('workflow4')">
+                    <div class="h-32 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center text-5xl mb-4">📋</div>
+                    <h3 class="text-xl font-bold mb-2">Task Management Automation</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                        Automated task creation, assignment, and tracking based on triggers from various business tools.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-400 text-xs rounded-full">n8n</span>
+                        <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs rounded-full">Webhooks</span>
+                    </div>
+                </div>
+
+                <!-- Workflow 5 -->
+                <div class="workflow-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 p-6 cursor-pointer" onclick="openModal('workflow5')">
+                    <div class="h-32 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center text-5xl mb-4">🛒</div>
+                    <h3 class="text-xl font-bold mb-2">E-commerce Automation</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                        Automated order processing, inventory management, and customer communication for online stores.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs rounded-full">Zapier</span>
+                        <span class="px-2 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400 text-xs rounded-full">Python</span>
+                    </div>
+                </div>
+
+                <!-- Workflow 6 -->
+                <div class="workflow-card bg-white dark:bg-[#1a0033] rounded-lg overflow-hidden border border-gray-200 dark:border-purple-900/30 p-6 cursor-pointer" onclick="openModal('workflow6')">
+                    <div class="h-32 bg-gradient-to-br from-violet-500 to-purple-500 rounded-lg flex items-center justify-center text-5xl mb-4">🔗</div>
+                    <h3 class="text-xl font-bold mb-2">API Integration Flows</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                        Custom API integrations connecting multiple services and automating data flow between applications.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs rounded-full">Make</span>
+                        <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs rounded-full">REST API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Key Features</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold mb-2">Time Savings</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Automate repetitive tasks and save hours every week with intelligent workflows.</p>
+                </div>
+                
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-2">Accuracy</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Reduce human errors with automated processes that follow exact rules every time.</p>
+                </div>
+                
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold mb-2">Scalability</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Easily scale your automation as your business grows without additional manual work.</p>
+                </div>
+                
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-xl font-bold mb-2">AI-Powered</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Leverage advanced AI to make smarter decisions and provide personalized experiences.</p>
+                </div>
+                
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="text-xl font-bold mb-2">Integration</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Connect 5000+ apps and services to create seamless automation ecosystems.</p>
+                </div>
+                
+                <div class="bg-white dark:bg-[#1a0033] p-6 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2">Analytics</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Track performance and gain insights with detailed automation analytics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Automate Your Business?</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                Let's discuss how AI automation can transform your workflows and boost productivity.
+            </p>
+            <a href="../../index.html#contact" class="inline-block px-8 py-3 bg-gradient-to-r from-cyan-500 to-teal-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition transform hover:scale-105">
+                Get in Touch
+            </a>
+            <div class="mt-6">
+                <a href="./assets/automation-report.html" class="text-cyan-600 dark:text-cyan-400 hover:underline text-sm">
+                    📄 View Project Report →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-4">⚡ Try It Out</h2>
+            <p class="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
+                Click on any workflow below to see how the automation works in action
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Email Automation Demo -->
+                <div class="bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 overflow-hidden">
+                    <div class="bg-gradient-to-r from-cyan-500 to-teal-500 p-4">
+                        <h3 class="text-xl font-bold text-white">📧 Email Automation Demo</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">📥</span>
+                                <div>
+                                    <p class="font-semibold text-sm">New email arrives</p>
+                                    <p class="text-xs text-gray-500">Trigger: Gmail webhook</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-6 h-6 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">🧠</span>
+                                <div>
+                                    <p class="font-semibold text-sm">AI categorizes email</p>
+                                    <p class="text-xs text-gray-500">n8n + OpenAI GPT</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-6 h-6 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">📤</span>
+                                <div>
+                                    <p class="font-semibold text-sm">Auto-reply sent</p>
+                                    <p class="text-xs text-gray-500">Personalized response</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="openModal('workflow1')" class="w-full mt-6 px-6 py-3 bg-gradient-to-r from-cyan-500 to-teal-500 text-white rounded-lg font-semibold hover:shadow-lg transition">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Sync Demo -->
+                <div class="bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-4">
+                        <h3 class="text-xl font-bold text-white">📊 Data Sync Demo</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">🔄</span>
+                                <div>
+                                    <p class="font-semibold text-sm">Data changes detected</p>
+                                    <p class="text-xs text-gray-500">Trigger: API webhook</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">🔄</span>
+                                <div>
+                                    <p class="font-semibold text-sm">Sync to all platforms</p>
+                                    <p class="text-xs text-gray-500">Make + APIs</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">📈</span>
+                                <div>
+                                    <p class="font-semibold text-sm">Report generated</p>
+                                    <p class="text-xs text-gray-500">Auto-updated dashboard</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="openModal('workflow2')" class="w-full mt-6 px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-semibold hover:shadow-lg transition">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chatbot Demo -->
+                <div class="bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 overflow-hidden">
+                    <div class="bg-gradient-to-r from-orange-500 to-red-500 p-4">
+                        <h3 class="text-xl font-bold text-white">💬 AI Chatbot Demo</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">💭</span>
+                                <div>
+                                    <p class="font-semibold text-sm">User sends message</p>
+                                    <p class="text-xs text-gray-500">Any platform</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">🧠</span>
+                                <div>
+                                    <p class="font-semibold text-sm">AI processes query</p>
+                                    <p class="text-xs text-gray-500">LangChain + GPT</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">✅</span>
+                                <div>
+                                    <p class="font-semibold text-sm">Response sent</p>
+                                    <p class="text-xs text-gray-500">Instant reply</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="openModal('workflow3')" class="w-full mt-6 px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg font-semibold hover:shadow-lg transition">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- E-commerce Demo -->
+                <div class="bg-white dark:bg-[#1a0033] rounded-lg border border-gray-200 dark:border-purple-900/30 overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-indigo-500 p-4">
+                        <h3 class="text-xl font-bold text-white">🛒 E-commerce Demo</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">🛍️</span>
+                                <div>
+                                    <p class="font-semibold text-sm">New order placed</p>
+                                    <p class="text-xs text-gray-500">Shopify/WooCommerce</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">📦</span>
+                                <div>
+                                    <p class="font-semibold text-sm">Inventory updated</p>
+                                    <p class="text-xs text-gray-500">Auto-sync</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-purple-900/20 rounded-lg">
+                                <span class="text-2xl">📧</span>
+                                <div>
+                                    <p class="font-semibold text-sm">Customer notified</p>
+                                    <p class="text-xs text-gray-500">Order confirmation</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="openModal('workflow5')" class="w-full mt-6 px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-lg font-semibold hover:shadow-lg transition">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 dark:border-purple-900/30 py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-600 dark:text-gray-400">© 2026 Adewole Oyeleye. All rights reserved.</p>
+            <div class="mt-4 flex justify-center gap-4">
+                <a href="../../index.html" class="text-purple-600 dark:text-orange-500 hover:underline">Home</a>
+                <a href="../../index.html#projects" class="text-purple-600 dark:text-orange-500 hover:underline">Projects</a>
+                <a href="../../index.html#contact" class="text-purple-600 dark:text-orange-500 hover:underline">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="workflow1" class="modal">
+        <div class="modal-content p-8 max-w-2xl">
+            <span class="close-btn float-right" onclick="closeModal('workflow1')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4">📧 Email Automation</h3>
+            <div class="prose dark:prose-invert">
+                <p class="mb-4">Automated email workflows that intelligently handle incoming messages, categorize leads, and send personalized responses.</p>
+                <h4 class="font-bold mb-2">Features:</h4>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>AI-powered email categorization and routing</li>
+                    <li>Automated follow-up sequences</li>
+                    <li>Personalized email templates with dynamic content</li>
+                    <li>Lead scoring and nurturing workflows</li>
+                    <li>Integration with CRM systems</li>
+                </ul>
+                <h4 class="font-bold mb-2">Technologies:</h4>
+                <p>n8n, OpenAI GPT, Gmail API, SendGrid</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="workflow2" class="modal">
+        <div class="modal-content p-8 max-w-2xl">
+            <span class="close-btn float-right" onclick="closeModal('workflow2')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4">📊 Data Sync & Reporting</h3>
+            <div class="prose dark:prose-invert">
+                <p class="mb-4">Automated data synchronization and reporting workflows that keep your business data accurate and up-to-date.</p>
+                <h4 class="font-bold mb-2">Features:</h4>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Multi-platform data synchronization</li>
+                    <li>Scheduled automated reports</li>
+                    <li>AI-generated data insights</li>
+                    <li>Real-time dashboard updates</li>
+                    <li>Custom report templates</li>
+                </ul>
+                <h4 class="font-bold mb-2">Technologies:</h4>
+                <p>Make, Google Sheets, PostgreSQL, Power BI</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="workflow3" class="modal">
+        <div class="modal-content p-8 max-w-2xl">
+            <span class="close-btn float-right" onclick="closeModal('workflow3')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4">💬 AI Chatbot Integration</h3>
+            <div class="prose dark:prose-invert">
+                <p class="mb-4">Intelligent chatbot workflows that provide instant customer support and handle common inquiries automatically.</p>
+                <h4 class="font-bold mb-2">Features:</h4>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Natural language understanding</li>
+                    <li>Automated response generation</li>
+                    <li>Escalation to human agents when needed</li>
+                    <li>Multi-channel support (web, WhatsApp, Slack)</li>
+                    <li>Conversation history and analytics</li>
+                </ul>
+                <h4 class="font-bold mb-2">Technologies:</h4>
+                <p>Zapier, LangChain, OpenAI, WhatsApp API</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="workflow4" class="modal">
+        <div class="modal-content p-8 max-w-2xl">
+            <span class="close-btn float-right" onclick="closeModal('workflow4')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4">📋 Task Management Automation</h3>
+            <div class="prose dark:prose-invert">
+                <p class="mb-4">Automated task management workflows that streamline project coordination and team collaboration.</p>
+                <h4 class="font-bold mb-2">Features:</h4>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Automatic task creation from triggers</li>
+                    <li>Smart task assignment based on workload</li>
+                    <li>Deadline reminders and notifications</li>
+                    <li>Status updates and progress tracking</li>
+                    <li>Integration with project management tools</li>
+                </ul>
+                <h4 class="font-bold mb-2">Technologies:</h4>
+                <p>n8n, Notion API, Trello, Slack</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="workflow5" class="modal">
+        <div class="modal-content p-8 max-w-2xl">
+            <span class="close-btn float-right" onclick="closeModal('workflow5')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4">🛒 E-commerce Automation</h3>
+            <div class="prose dark:prose-invert">
+                <p class="mb-4">End-to-end e-commerce automation that handles orders, inventory, and customer communication.</p>
+                <h4 class="font-bold mb-2">Features:</h4>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Automated order processing</li>
+                    <li>Real-time inventory management</li>
+                    <li>Customer order notifications</li>
+                    <li>Refund and return processing</li>
+                    <li>Sales analytics and forecasting</li>
+                </ul>
+                <h4 class="font-bold mb-2">Technologies:</h4>
+                <p>Zapier, Shopify, WooCommerce, Python</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="workflow6" class="modal">
+        <div class="modal-content p-8 max-w-2xl">
+            <span class="close-btn float-right" onclick="closeModal('workflow6')">&times;</span>
+            <h3 class="text-2xl font-bold mb-4">🔗 API Integration Flows</h3>
+            <div class="prose dark:prose-invert">
+                <p class="mb-4">Custom API integrations that connect your business tools and automate data flow between applications.</p>
+                <h4 class="font-bold mb-2">Features:</h4>
+                <ul class="list-disc pl-5 mb-4">
+                    <li>Custom API development</li>
+                    <li>Data transformation and mapping</li>
+                    <li>Webhook triggers and handlers</li>
+                    <li>Error handling and retry logic</li>
+                    <li>API monitoring and logging</li>
+                </ul>
+                <h4 class="font-bold mb-2">Technologies:</h4>
+                <p>Make, Node.js, REST API, GraphQL</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIcon.textContent = '🌙';
+            }
+        });
+
+        // Modal Functions
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+        });
+    </script>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/2349043371731?text=Hi!%20I%27m%20interested%20in%20your%20services.%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Chat with me on WhatsApp">
+        <div>
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.998 1.413c-1.488.698-2.846 1.745-3.98 3.01C1.884 10.859 1.5 12.93 2.133 15.000c.634 2.07 1.97 3.845 3.8 4.958 1.83 1.113 3.954 1.515 6.07 1.134 2.117-.38 4.035-1.495 5.408-3.169 1.373-1.674 2.15-3.76 2.15-5.92 0-1.554-.309-3.077-.906-4.5-.596-1.423-1.459-2.715-2.548-3.73-1.088-1.015-2.378-1.782-3.795-2.255-1.417-.473-2.924-.714-4.452-.714zm8.868-1.855c-1.418-1.418-3.156-2.466-5.084-3.065-1.929-.598-3.98-.704-5.974-.316-1.995.388-3.878 1.299-5.456 2.67-1.578 1.37-2.807 3.063-3.589 4.933-.782 1.87-.94 3.871-.465 5.787.475 1.916 1.442 3.676 2.798 5.04 1.356 1.364 3.042 2.37 4.897 2.909 1.855.539 3.829.612 5.743.216 1.914-.396 3.709-1.324 5.144-2.702 1.436-1.378 2.473-3.136 3.039-5.053.566-1.917.543-3.96-.067-5.859-.611-1.899-1.655-3.627-3.015-5.015zm0 0"/>
+            </svg>
+        </div>
+        <span>Let's Chat</span>
+    </a>
+
+</body>
+</html>

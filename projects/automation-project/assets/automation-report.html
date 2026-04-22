@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation Report - Adewole Oyeleye</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../../../images/A-icons8-a-64.png" type="image/x-icon">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #b820e6 0%, #da7d20 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #b820e6;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #da7d20;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #da7d20;
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-[#11001F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#11001F]/80 backdrop-blur-md border-b border-gray-200 dark:border-purple-900/30 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="../../index.html" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-orange-500 flex items-center justify-center text-white font-bold text-sm">AO</div>
+                    <span class="font-bold text-lg hidden sm:inline gradient-text">Adewole Oyeleye</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <button id="themeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-purple-900/30 hover:bg-gray-200 dark:hover:bg-purple-900/50 transition">
+                        <span id="themeIcon" class="text-lg">🌙</span>
+                    </button>
+                    <a href="../index.html" class="text-sm font-medium hover:text-purple-600 dark:hover:text-orange-500 transition">← Back to Project</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <section class="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="inline-block px-4 py-2 rounded-full bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-400 text-sm font-semibold mb-4">📊 Project Report</span>
+                <h1 class="text-4xl sm:text-5xl font-bold mb-6">AI Automation Workflows</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300">
+                    Comprehensive documentation of automation projects and workflows
+                </p>
+            </div>
+
+            <!-- Report Content -->
+            <div class="space-y-8">
+                <!-- Overview -->
+                <div class="bg-gray-50 dark:bg-purple-900/10 p-8 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h2 class="text-2xl font-bold mb-4">📋 Project Overview</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        This project showcases various AI automation workflows designed to streamline business processes, enhance productivity, and leverage artificial intelligence for intelligent decision-making.
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                        <div class="text-center p-4 bg-white dark:bg-[#1a0033] rounded-lg">
+                            <div class="text-2xl font-bold gradient-text">6+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Workflows</div>
+                        </div>
+                        <div class="text-center p-4 bg-white dark:bg-[#1a0033] rounded-lg">
+                            <div class="text-2xl font-bold gradient-text">5000+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">App Integrations</div>
+                        </div>
+                        <div class="text-center p-4 bg-white dark:bg-[#1a0033] rounded-lg">
+                            <div class="text-2xl font-bold gradient-text">80%</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Time Saved</div>
+                        </div>
+                        <div class="text-center p-4 bg-white dark:bg-[#1a0033] rounded-lg">
+                            <div class="text-2xl font-bold gradient-text">24/7</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Automation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technologies -->
+                <div class="bg-white dark:bg-[#1a0033] p-8 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h2 class="text-2xl font-bold mb-4">🛠️ Technologies Used</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold mb-3 text-purple-600 dark:text-orange-500">Automation Platforms</h3>
+                            <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                <li>• <strong>n8n</strong> - Open-source workflow automation</li>
+                                <li>• <strong>Make (Integromat)</strong> - Visual automation platform</li>
+                                <li>• <strong>Zapier</strong> - Cloud automation service</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold mb-3 text-purple-600 dark:text-orange-500">AI & Development</h3>
+                            <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                <li>• <strong>LangChain</strong> - AI application framework</li>
+                                <li>• <strong>OpenAI</strong> - GPT models for AI automation</li>
+                                <li>• <strong>Python</strong> - Scripting and API integration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workflows -->
+                <div class="bg-white dark:bg-[#1a0033] p-8 rounded-lg border border-gray-200 dark:border-purple-900/30">
+                    <h2 class="text-2xl font-bold mb-4">⚡ Implemented Workflows</h2>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-cyan-500 pl-4">
+                            <h3 class="font-bold">Email Automation</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">AI-powered email categorization, automated follow-ups, and lead nurturing</p>
+                        </div>
+                        <div class="border-l-4 border-purple-500 pl-4">
+                            <h3 class="font-bold">Data Sync & Reporting</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Multi-platform data synchronization with automated reporting</p>
+                        </div>
+                        <div class="border-l-4 border-orange-500 pl-4">
+                            <h3 class="font-bold">AI Chatbot Integration</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Intelligent chatbot for customer support with NLP capabilities</p>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h3 class="font-bold">Task Management Automation</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Automated task creation and assignment based on triggers</p>
+                        </div>
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h3 class="font-bold">E-commerce Automation</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Order processing, inventory management, and customer communication</p>
+                        </div>
+                        <div class="border-l-4 border-violet-500 pl-4">
+                            <h3 class="font-bold">API Integration Flows</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Custom API integrations connecting multiple services</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="bg-gradient-to-r from-cyan-500 to-teal-500 p-8 rounded-lg text-white">
+                    <h2 class="text-2xl font-bold mb-4">🎯 Key Results</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <ul class="space-y-3">
+                                <li>✓ Reduced manual tasks by 80%</li>
+                                <li>✓ Improved response time by 90%</li>
+                                <li>✓ Enhanced data accuracy to 99%</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="space-y-3">
+                                <li>✓ Saved 20+ hours per week</li>
+                                <li>✓ Improved customer satisfaction</li>
+                                <li>✓ Scalable automation solutions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact CTA -->
+                <div class="text-center p-8">
+                    <h2 class="text-2xl font-bold mb-4">Interested in Automation?</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">Let's discuss how AI automation can transform your business.</p>
+                    <a href="../../../index.html#contact" class="inline-block px-8 py-3 bg-gradient-to-r from-purple-600 to-orange-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-purple-600/50 transition transform hover:scale-105">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 dark:border-purple-900/30 py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-purple-900/10">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-600 dark:text-gray-400">© 2026 Adewole Oyeleye. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.textContent = '☀️';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIcon.textContent = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>
